@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leads - ClinicalCRM</title>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <div class="app-layout">
+    <div class="sidebar-overlay"></div>
+    
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <span class="sidebar-logo">ClinicalCRM</span>
+      </div>
+      
+      <nav class="sidebar-nav">
+        <ul class="sidebar-nav-list">
+          <li class="sidebar-nav-item">
+            <a href="index.html">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+              </svg>
+              Dashboard
+            </a>
+          </li>
+          <li class="sidebar-nav-item">
+            <a href="patients.html">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+              </svg>
+              Patients
+            </a>
+          </li>
+          <li class="sidebar-nav-item">
+            <a href="appointments.html">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+              Appointments
+            </a>
+          </li>
+          <li class="sidebar-nav-item">
+            <a href="leads.html" class="active">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
+              </svg>
+              Leads
+            </a>
+          </li>
+        </ul>
+      </nav>
+      
+      <div class="sidebar-footer">
+        <button class="btn btn-ghost" data-logout>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="20" height="20">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+          </svg>
+          Sign Out
+        </button>
+      </div>
+    </aside>
+    
+    <div class="mobile-header">
+      <span class="mobile-header-logo">ClinicalCRM</span>
+      <button class="mobile-menu-btn">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+    
+    <main class="main-content">
+      <div class="page">
+        <div class="page-header">
+          <h1 class="page-title">Leads</h1>
+          <div class="page-actions">
+            <button class="btn btn-primary" data-modal-open="leadModal">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="18" height="18">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+              </svg>
+              Add Lead
+            </button>
+          </div>
+        </div>
+        
+        <div class="filter-bar" style="margin-bottom: var(--spacing-6);">
+          <select id="statusFilter" class="form-input form-select filter-select">
+            <option value="">All statuses</option>
+            <option value="new">New</option>
+            <option value="contacted">Contacted</option>
+            <option value="qualified">Qualified</option>
+            <option value="converted">Converted</option>
+            <option value="lost">Lost</option>
+          </select>
+        </div>
+        
+        <div id="leadsList" class="list-grid">
+          <div class="loading"><div class="spinner"></div></div>
+        </div>
+        
+        <div id="pagination" class="pagination"></div>
+      </div>
+    </main>
+  </div>
+  
+  <div class="modal-overlay" id="leadModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modalTitle">Add Lead</h3>
+        <button class="modal-close" data-modal-close="leadModal">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="24" height="24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      
+      <form id="leadForm">
+        <input type="hidden" id="leadId">
+        
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label" for="leadName">Name *</label>
+            <input type="text" id="leadName" class="form-input" required>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label" for="leadPhone">Phone *</label>
+            <input type="tel" id="leadPhone" class="form-input" required>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label" for="leadEmail">Email</label>
+            <input type="email" id="leadEmail" class="form-input">
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label" for="leadSource">Source</label>
+            <select id="leadSource" class="form-input form-select">
+              <option value="">Select source</option>
+              <option value="website">Website</option>
+              <option value="referral">Referral</option>
+              <option value="social_media">Social Media</option>
+              <option value="walk_in">Walk-in</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          
+          <div class="form-group" style="grid-column: 1 / -1;">
+            <label class="form-label" for="leadNotes">Notes</label>
+            <textarea id="leadNotes" class="form-input form-textarea" rows="3"></textarea>
+          </div>
+        </div>
+        
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-modal-close="leadModal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="submitBtn">Add Lead</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    let currentPage = 1;
+    let currentStatus = '';
+    let editingId = null;
+    
+    async function loadLeads() {
+      const container = document.getElementById('leadsList');
+      showLoading(container);
+      
+      const params = { page: currentPage };
+      if (currentStatus) params.status = currentStatus;
+      
+      const response = await api.leads.list(params);
+      
+      if (response?.results?.data) {
+        const leads = response.results.data;
+        const total = response.count;
+        const totalPages = Math.ceil(total / 20);
+        
+        if (leads.length === 0) {
+          showEmptyState(container, 'No leads found. Add your first lead to get started.');
+          return;
+        }
+        
+        container.innerHTML = leads.map(lead => `
+          <div class="lead-card">
+            <div class="lead-card-header">
+              <div>
+                <h4 class="lead-card-name">${lead.name}</h4>
+                ${createChip(lead.status)}
+              </div>
+              <div class="lead-card-actions">
+                ${lead.status !== 'converted' ? `
+                <button class="btn btn-icon-sm btn-ghost" onclick="convertLead(${lead.id})" title="Convert to Patient">
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="16" height="16">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
+                  </svg>
+                </button>
+                ` : ''}
+                <button class="btn btn-icon-sm btn-ghost" onclick="editLead(${lead.id})" title="Edit">
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="16" height="16">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                  </svg>
+                </button>
+                <button class="btn btn-icon-sm btn-ghost" onclick="deleteLead(${lead.id})" title="Delete">
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="16" height="16">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div class="lead-card-info">
+              <span><strong>Phone:</strong> ${lead.phone}</span>
+              ${lead.email ? `<span><strong>Email:</strong> ${lead.email}</span>` : ''}
+              ${lead.source ? `<span><strong>Source:</strong> ${lead.source.replace('_', ' ')}</span>` : ''}
+              ${lead.notes ? `<span><strong>Notes:</strong> ${lead.notes}</span>` : ''}
+            </div>
+          </div>
+        `).join('');
+        
+        renderPagination(totalPages);
+      }
+    }
+    
+    function renderPagination(totalPages) {
+      const container = document.getElementById('pagination');
+      if (totalPages <= 1) {
+        container.innerHTML = '';
+        return;
+      }
+      
+      container.innerHTML = `
+        <button class="pagination-btn" onclick="goToPage(${currentPage - 1})" ${currentPage === 1 ? 'disabled' : ''}>
+          Previous
+        </button>
+        <span class="pagination-info">Page ${currentPage} of ${totalPages}</span>
+        <button class="pagination-btn" onclick="goToPage(${currentPage + 1})" ${currentPage === totalPages ? 'disabled' : ''}>
+          Next
+        </button>
+      `;
+    }
+    
+    function goToPage(page) {
+      currentPage = page;
+      loadLeads();
+    }
+    
+    async function convertLead(id) {
+      if (confirm('Convert this lead to a patient?')) {
+        await api.leads.convert(id);
+        loadLeads();
+      }
+    }
+    
+    async function editLead(id) {
+      const response = await api.leads.get(id);
+      if (response?.data) {
+        editingId = id;
+        document.getElementById('modalTitle').textContent = 'Edit Lead';
+        document.getElementById('submitBtn').textContent = 'Save Changes';
+        document.getElementById('leadId').value = id;
+        document.getElementById('leadName').value = response.data.name;
+        document.getElementById('leadPhone').value = response.data.phone;
+        document.getElementById('leadEmail').value = response.data.email || '';
+        document.getElementById('leadSource').value = response.data.source || '';
+        document.getElementById('leadNotes').value = response.data.notes || '';
+        showModal('leadModal');
+      }
+    }
+    
+    async function deleteLead(id) {
+      if (confirm('Are you sure you want to delete this lead?')) {
+        await api.leads.delete(id);
+        loadLeads();
+      }
+    }
+    
+    function resetForm() {
+      editingId = null;
+      document.getElementById('modalTitle').textContent = 'Add Lead';
+      document.getElementById('submitBtn').textContent = 'Add Lead';
+      document.getElementById('leadForm').reset();
+    }
+    
+    document.getElementById('statusFilter').addEventListener('change', (e) => {
+      currentStatus = e.target.value;
+      currentPage = 1;
+      loadLeads();
+    });
+    
+    document.querySelector('[data-modal-open="leadModal"]').addEventListener('click', () => {
+      resetForm();
+    });
+    
+    document.getElementById('leadForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const data = {
+        name: document.getElementById('leadName').value,
+        phone: document.getElementById('leadPhone').value,
+        email: document.getElementById('leadEmail').value,
+        source: document.getElementById('leadSource').value,
+        notes: document.getElementById('leadNotes').value,
+      };
+      
+      if (editingId) {
+        await api.leads.update(editingId, data);
+      } else {
+        await api.leads.create(data);
+      }
+      
+      hideModal('leadModal');
+      loadLeads();
+    });
+    
+    document.addEventListener('DOMContentLoaded', loadLeads);
+  </script>
+</body>
+</html>

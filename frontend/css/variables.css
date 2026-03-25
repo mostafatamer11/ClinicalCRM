@@ -1,0 +1,85 @@
+:root {
+  --background: #f7f9fb;
+  --surface-container-low: #f2f4f6;
+  --surface-container-lowest: #ffffff;
+  --surface-bright: #f7f9fb;
+  --surface-container-high: #e6e8ea;
+  --surface-container-highest: #e0e3e5;
+  
+  --primary: #00647c;
+  --primary-container: #007f9d;
+  --primary-light: rgba(0, 100, 124, 0.12);
+  --primary-focus: rgba(0, 100, 124, 0.20);
+  
+  --secondary: #54647a;
+  --secondary-container: #d3e5f5;
+  
+  --tertiary: #00685f;
+  --tertiary-light: rgba(0, 104, 95, 0.12);
+  
+  --error: #ba1a1a;
+  --error-container: #f2b8b5;
+  --error-light: rgba(242, 184, 181, 0.30);
+  
+  --warning: #7d5800;
+  --warning-light: rgba(125, 88, 0, 0.12);
+  
+  --on-surface: #191c1e;
+  --on-surface-variant: #3e484d;
+  --on-secondary-container: #54647a;
+  --on-tertiary: #00685f;
+  --on-error: #8c1c1c;
+  
+  --outline-variant: #bdc8ce;
+  --outline-ghost: rgba(189, 200, 206, 0.15);
+  
+  --spacing-1: 0.25rem;
+  --spacing-2: 0.5rem;
+  --spacing-3: 0.75rem;
+  --spacing-4: 1rem;
+  --spacing-5: 1.25rem;
+  --spacing-6: 1.5rem;
+  --spacing-8: 2rem;
+  --spacing-10: 2.5rem;
+  --spacing-12: 4rem;
+  --spacing-16: 5.5rem;
+  
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.625rem;
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1rem;
+  --radius-3xl: 1.5rem;
+  
+  --shadow-ambient: 0 8px 32px rgba(25, 28, 30, 0.06);
+  --shadow-ambient-sm: 0 4px 16px rgba(25, 28, 30, 0.04);
+  --shadow-ambient-lg: 0 16px 48px rgba(25, 28, 30, 0.08);
+  
+  --blur-glass: 12px;
+  
+  --transition-fast: 150ms ease;
+  --transition-base: 200ms ease;
+  --transition-slow: 300ms ease;
+  
+  --font-display: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  
+  --text-display-lg: 3.5rem;
+  --text-display-md: 2.5rem;
+  --text-headline-lg: 2rem;
+  --text-headline-sm: 1.5rem;
+  --text-title-lg: 1.25rem;
+  --text-title-md: 1.125rem;
+  --text-body-lg: 1.125rem;
+  --text-body-md: 1rem;
+  --text-body-sm: 0.875rem;
+  --text-label-lg: 0.875rem;
+  --text-label-md: 0.75rem;
+  
+  --leading-tight: 1.1;
+  --leading-snug: 1.3;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.6;
+  
+  --sidebar-width: 280px;
+}

@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patients - ClinicalCRM</title>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <div class="app-layout">
+    <div class="sidebar-overlay"></div>
+    
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <span class="sidebar-logo">ClinicalCRM</span>
+      </div>
+      
+      <nav class="sidebar-nav">
+        <ul class="sidebar-nav-list">
+          <li class="sidebar-nav-item">
+            <a href="index.html">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+              </svg>
+              Dashboard
+            </a>
+          </li>
+          <li class="sidebar-nav-item">
+            <a href="patients.html" class="active">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+              </svg>
+              Patients
+            </a>
+          </li>
+          <li class="sidebar-nav-item">
+            <a href="appointments.html">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+              Appointments
+            </a>
+          </li>
+          <li class="sidebar-nav-item">
+            <a href="leads.html">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
+              </svg>
+              Leads
+            </a>
+          </li>
+        </ul>
+      </nav>
+      
+      <div class="sidebar-footer">
+        <button class="btn btn-ghost" data-logout>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="20" height="20">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+          </svg>
+          Sign Out
+        </button>
+      </div>
+    </aside>
+    
+    <div class="mobile-header">
+      <span class="mobile-header-logo">ClinicalCRM</span>
+      <button class="mobile-menu-btn">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+    
+    <main class="main-content">
+      <div class="page">
+        <div class="page-header">
+          <h1 class="page-title">Patients</h1>
+          <div class="page-actions">
+            <button class="btn btn-primary" data-modal-open="patientModal">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="18" height="18">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+              </svg>
+              Add Patient
+            </button>
+          </div>
+        </div>
+        
+        <div class="filter-bar" style="margin-bottom: var(--spacing-6);">
+          <div class="search-input" style="max-width: 320px;">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+            <input type="text" id="searchInput" class="form-input" placeholder="Search patients...">
+          </div>
+        </div>
+        
+        <div id="patientsList" class="list-grid">
+          <div class="loading"><div class="spinner"></div></div>
+        </div>
+        
+        <div id="pagination" class="pagination"></div>
+      </div>
+    </main>
+  </div>
+  
+  <div class="modal-overlay" id="patientModal">
+    <div class="modal" style="max-width: 600px;">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modalTitle">Add Patient</h3>
+        <button class="modal-close" data-modal-close="patientModal">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="24" height="24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      
+      <form id="patientForm">
+        <input type="hidden" id="patientId">
+        
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label" for="patientName">Name *</label>
+            <input type="text" id="patientName" class="form-input" required>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label" for="patientPhone">Phone *</label>
+            <input type="tel" id="patientPhone" class="form-input" required>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label" for="patientEmail">Email</label>
+            <input type="email" id="patientEmail" class="form-input">
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label" for="patientDob">Date of Birth</label>
+            <input type="date" id="patientDob" class="form-input">
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label" for="patientSource">Source</label>
+            <select id="patientSource" class="form-input form-select">
+              <option value="">Select source</option>
+              <option value="website">Website</option>
+              <option value="referral">Referral</option>
+              <option value="social_media">Social Media</option>
+              <option value="walk_in">Walk-in</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          
+          <div class="form-group" style="grid-column: 1 / -1;">
+            <label class="form-label" for="patientNotes">Notes</label>
+            <textarea id="patientNotes" class="form-input form-textarea" rows="2"></textarea>
+          </div>
+        </div>
+        
+        <div id="appointmentSection" style="margin-top: var(--spacing-4); padding-top: var(--spacing-4); background: var(--surface-container-low); margin-left: calc(-1 * var(--spacing-8)); margin-right: calc(-1 * var(--spacing-8)); padding-left: var(--spacing-8); padding-right: var(--spacing-8); padding-bottom: var(--spacing-4); margin-bottom: var(--spacing-4);">
+          <label style="display: flex; align-items: center; gap: var(--spacing-2); cursor: pointer; margin-bottom: var(--spacing-3);">
+            <input type="checkbox" id="addAppointment" style="width: 18px; height: 18px; accent-color: var(--primary);">
+            <span style="font-weight: 500; color: var(--on-surface);">Schedule an appointment</span>
+          </label>
+          
+          <div id="appointmentFields" style="display: none;">
+            <div class="form-grid form-grid-2">
+              <div class="form-group">
+                <label class="form-label" for="aptDate">Date *</label>
+                <input type="date" id="aptDate" class="form-input">
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label" for="aptTime">Time *</label>
+                <input type="time" id="aptTime" class="form-input">
+              </div>
+              
+              <div class="form-group" style="grid-column: 1 / -1;">
+                <label class="form-label" for="aptType">Type</label>
+                <select id="aptType" class="form-input form-select">
+                  <option value="consultation">Consultation</option>
+                  <option value="follow_up">Follow-up</option>
+                  <option value="checkup">Checkup</option>
+                  <option value="procedure">Procedure</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-modal-close="patientModal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="submitBtn">Add Patient</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  
+  <div class="modal-overlay" id="appointmentModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">Schedule Appointment</h3>
+        <button class="modal-close" data-modal-close="appointmentModal">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="24" height="24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      
+      <form id="quickAppointmentForm">
+        <input type="hidden" id="quickAptPatientId">
+        <input type="hidden" id="quickAptPatientName">
+        
+        <div class="form-group" style="margin-bottom: var(--spacing-4);">
+          <label class="form-label">Patient</label>
+          <div id="quickAptPatientDisplay" style="padding: var(--spacing-3); background: var(--surface-container-high); border-radius: var(--radius-lg); font-weight: 500;"></div>
+        </div>
+        
+        <div class="form-grid form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="quickAptDate">Date *</label>
+            <input type="date" id="quickAptDate" class="form-input" required>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label" for="quickAptTime">Time *</label>
+            <input type="time" id="quickAptTime" class="form-input" required>
+          </div>
+        </div>
+        
+        <div class="form-group" style="margin-top: var(--spacing-4);">
+          <label class="form-label" for="quickAptType">Type *</label>
+          <select id="quickAptType" class="form-input form-select" required>
+            <option value="consultation">Consultation</option>
+            <option value="follow_up">Follow-up</option>
+            <option value="checkup">Checkup</option>
+            <option value="procedure">Procedure</option>
+          </select>
+        </div>
+        
+        <div class="form-group" style="margin-top: var(--spacing-4);">
+          <label class="form-label" for="quickAptNotes">Notes</label>
+          <textarea id="quickAptNotes" class="form-input form-textarea" rows="2"></textarea>
+        </div>
+        
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-modal-close="appointmentModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Schedule</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    let currentPage = 1;
+    let currentSearch = '';
+    let editingId = null;
+    
+    async function loadPatients() {
+      const container = document.getElementById('patientsList');
+      showLoading(container);
+      
+      const params = { page: currentPage };
+      if (currentSearch) params.search = currentSearch;
+      
+      const response = await api.patients.list(params);
+      
+      if (response?.results?.data) {
+        const patients = response.results.data;
+        const total = response.count;
+        const totalPages = Math.ceil(total / 20);
+        
+        if (patients.length === 0) {
+          showEmptyState(container, 'No patients found. Add your first patient to get started.');
+          return;
+        }
+        
+        container.innerHTML = patients.map(patient => `
+          <div class="patient-card">
+            <div class="patient-card-header">
+              <h4 class="patient-card-name">${patient.name}</h4>
+              <div class="patient-card-actions">
+                <button class="btn btn-icon-sm btn-ghost" onclick="openQuickAppointment(${patient.id}, '${patient.name.replace(/'/g, "\\'")}')" title="Schedule Appointment">
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="16" height="16">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                  </svg>
+                </button>
+                <button class="btn btn-icon-sm btn-ghost" onclick="editPatient(${patient.id})" title="Edit">
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="16" height="16">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                  </svg>
+                </button>
+                <button class="btn btn-icon-sm btn-ghost" onclick="deletePatient(${patient.id})" title="Delete">
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="16" height="16">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div class="patient-card-info">
+              <span><strong>Phone:</strong> ${patient.phone}</span>
+              ${patient.email ? `<span><strong>Email:</strong> ${patient.email}</span>` : ''}
+              ${patient.dob ? `<span><strong>DOB:</strong> ${formatDate(patient.dob)}</span>` : ''}
+              ${patient.source ? `<span><strong>Source:</strong> ${patient.source.replace('_', ' ')}</span>` : ''}
+            </div>
+          </div>
+        `).join('');
+        
+        renderPagination(totalPages);
+      }
+    }
+    
+    function renderPagination(totalPages) {
+      const container = document.getElementById('pagination');
+      if (totalPages <= 1) {
+        container.innerHTML = '';
+        return;
+      }
+      
+      container.innerHTML = `
+        <button class="pagination-btn" onclick="goToPage(${currentPage - 1})" ${currentPage === 1 ? 'disabled' : ''}>
+          Previous
+        </button>
+        <span class="pagination-info">Page ${currentPage} of ${totalPages}</span>
+        <button class="pagination-btn" onclick="goToPage(${currentPage + 1})" ${currentPage === totalPages ? 'disabled' : ''}>
+          Next
+        </button>
+      `;
+    }
+    
+    function goToPage(page) {
+      currentPage = page;
+      loadPatients();
+    }
+    
+    function openQuickAppointment(patientId, patientName) {
+      document.getElementById('quickAptPatientId').value = patientId;
+      document.getElementById('quickAptPatientName').value = patientName;
+      document.getElementById('quickAptPatientDisplay').textContent = patientName;
+      document.getElementById('quickAppointmentForm').reset();
+      document.getElementById('quickAptPatientId').value = patientId;
+      document.getElementById('quickAptPatientDisplay').textContent = patientName;
+      
+      const today = new Date().toISOString().split('T')[0];
+      document.getElementById('quickAptDate').value = today;
+      document.getElementById('quickAptTime').value = '09:00';
+      
+      showModal('appointmentModal');
+    }
+    
+    async function editPatient(id) {
+      const response = await api.patients.get(id);
+      if (response?.data) {
+        editingId = id;
+        document.getElementById('modalTitle').textContent = 'Edit Patient';
+        document.getElementById('submitBtn').textContent = 'Save Changes';
+        document.getElementById('patientId').value = id;
+        document.getElementById('patientName').value = response.data.name;
+        document.getElementById('patientPhone').value = response.data.phone;
+        document.getElementById('patientEmail').value = response.data.email || '';
+        document.getElementById('patientDob').value = response.data.dob || '';
+        document.getElementById('patientSource').value = response.data.source || '';
+        document.getElementById('patientNotes').value = response.data.notes || '';
+        document.getElementById('addAppointment').checked = false;
+        document.getElementById('appointmentFields').style.display = 'none';
+        document.getElementById('appointmentSection').style.display = 'none';
+        showModal('patientModal');
+      }
+    }
+    
+    async function deletePatient(id) {
+      if (confirm('Are you sure you want to delete this patient?')) {
+        await api.patients.delete(id);
+        loadPatients();
+      }
+    }
+    
+    function resetForm() {
+      editingId = null;
+      document.getElementById('modalTitle').textContent = 'Add Patient';
+      document.getElementById('submitBtn').textContent = 'Add Patient';
+      document.getElementById('patientForm').reset();
+      document.getElementById('addAppointment').checked = false;
+      document.getElementById('appointmentFields').style.display = 'none';
+      document.getElementById('appointmentSection').style.display = 'block';
+    }
+    
+    document.getElementById('addAppointment').addEventListener('change', (e) => {
+      document.getElementById('appointmentFields').style.display = e.target.checked ? 'block' : 'none';
+      if (e.target.checked) {
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('aptDate').value = today;
+        document.getElementById('aptTime').value = '09:00';
+      }
+    });
+    
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      currentSearch = e.target.value;
+      currentPage = 1;
+      loadPatients();
+    });
+    
+    document.querySelector('[data-modal-open="patientModal"]').addEventListener('click', () => {
+      resetForm();
+    });
+    
+    document.getElementById('patientForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const data = {
+        name: document.getElementById('patientName').value,
+        phone: document.getElementById('patientPhone').value,
+        email: document.getElementById('patientEmail').value,
+        dob: document.getElementById('patientDob').value || null,
+        source: document.getElementById('patientSource').value,
+        notes: document.getElementById('patientNotes').value,
+      };
+      
+      const addApt = document.getElementById('addAppointment').checked;
+      
+      if (editingId) {
+        await api.patients.update(editingId, data);
+        hideModal('patientModal');
+      } else {
+        const response = await api.patients.create(data);
+        
+        if (addApt && response?.data?.id) {
+          const aptDate = document.getElementById('aptDate').value;
+          const aptTime = document.getElementById('aptTime').value;
+          const aptType = document.getElementById('aptType').value;
+          
+          if (aptDate && aptTime) {
+            await api.appointments.create({
+              patientId: response.data.id,
+              date: aptDate,
+              time: aptTime,
+              type: aptType,
+              notes: '',
+            });
+          }
+        }
+        
+        hideModal('patientModal');
+      }
+      
+      loadPatients();
+    });
+    
+    document.getElementById('quickAppointmentForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const patientId = parseInt(document.getElementById('quickAptPatientId').value);
+      const date = document.getElementById('quickAptDate').value;
+      const time = document.getElementById('quickAptTime').value;
+      const type = document.getElementById('quickAptType').value;
+      const notes = document.getElementById('quickAptNotes').value;
+      
+      await api.appointments.create({
+        patientId,
+        date,
+        time,
+        type,
+        notes,
+      });
+      
+      hideModal('appointmentModal');
+    });
+    
+    document.addEventListener('DOMContentLoaded', loadPatients);
+  </script>
+</body>
+</html>
