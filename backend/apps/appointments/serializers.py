@@ -1,5 +1,13 @@
 from rest_framework import serializers
-from .models import Appointment
+from .models import Appointment, OfficeHours
+
+
+class OfficeHoursSerializer(serializers.ModelSerializer):
+    day_name = serializers.CharField(source='get_day_of_week_display', read_only=True)
+    
+    class Meta:
+        model = OfficeHours
+        fields = ['id', 'day_of_week', 'day_name', 'start_time', 'end_time', 'is_working_day']
 
 
 class AppointmentSerializer(serializers.ModelSerializer):

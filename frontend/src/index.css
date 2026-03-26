@@ -1,0 +1,150 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-background text-on-surface min-h-screen;
+  }
+
+  input, select, textarea, button {
+    font-family: inherit;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 font-medium rounded-lg transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-primary {
+    @apply bg-primary text-white hover:bg-primary-container focus:ring-2 focus:ring-primary-focus;
+  }
+
+  .btn-secondary {
+    @apply bg-surface-container-high text-on-surface hover:bg-surface-container-highest;
+  }
+
+  .btn-ghost {
+    @apply bg-transparent text-on-surface hover:bg-surface-container-high;
+  }
+
+  .btn-sm {
+    @apply px-3 py-1.5 text-body-sm;
+  }
+
+  .btn-lg {
+    @apply px-6 py-3 text-body-md;
+  }
+
+  .btn-icon-sm {
+    @apply p-1.5 rounded-md;
+  }
+
+  .form-input {
+    @apply w-full px-3 py-2 bg-surface-container-lowest border border-outline rounded-lg text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-primary-focus focus:border-primary transition-all duration-200;
+  }
+
+  .form-select {
+    @apply appearance-none cursor-pointer;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%233e484d'%3e%3cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'/%3e%3c/svg%3e");
+    background-position: right 0.75rem center;
+    background-repeat: no-repeat;
+    background-size: 1.25rem;
+    padding-right: 2.5rem;
+  }
+
+  .form-textarea {
+    @apply resize-none min-h-[80px];
+  }
+
+  .form-label {
+    @apply block text-label-lg font-medium text-on-surface mb-1.5;
+  }
+
+  .form-group {
+    @apply mb-4;
+  }
+
+  .chip {
+    @apply inline-flex items-center px-2.5 py-1 rounded-full text-label-md font-medium;
+  }
+
+  .chip-pending {
+    @apply bg-warning-light text-warning;
+  }
+
+  .chip-confirmed {
+    @apply bg-tertiary-light text-tertiary;
+  }
+
+  .chip-completed {
+    @apply bg-primary-light text-primary;
+  }
+
+  .chip-cancelled {
+    @apply bg-error-light text-error;
+  }
+
+  .chip-new {
+    @apply bg-primary-light text-primary;
+  }
+
+  .chip-contacted {
+    @apply bg-secondary-container text-secondary;
+  }
+
+  .chip-qualified {
+    @apply bg-tertiary-light text-tertiary;
+  }
+
+  .chip-converted {
+    @apply bg-primary-light text-primary;
+  }
+
+  .chip-lost {
+    @apply bg-error-light text-error;
+  }
+
+  .card {
+    @apply bg-surface-container-lowest rounded-xl shadow-ambient-sm p-6;
+  }
+
+  .modal-overlay {
+    @apply fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50 opacity-0 invisible transition-all duration-200;
+  }
+
+  .modal-overlay.active {
+    @apply opacity-100 visible;
+  }
+
+  .modal {
+    @apply bg-surface-container-lowest rounded-2xl shadow-ambient-lg w-full max-w-md max-h-[90vh] overflow-y-auto;
+  }
+
+  .sidebar-overlay {
+    @apply fixed inset-0 bg-black/50 z-40 lg:hidden opacity-0 invisible transition-all duration-200;
+  }
+
+  .sidebar-overlay.active {
+    @apply opacity-100 visible;
+  }
+}
+
+@layer utilities {
+  .text-muted {
+    @apply text-on-surface-variant;
+  }
+}

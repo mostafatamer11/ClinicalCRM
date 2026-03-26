@@ -74,3 +74,45 @@ class RecentLeadsView(APIView):
         } for lead in leads]
         
         return api_response(data=data)
+
+
+class PendingAppointmentsView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+        appointments = Appointment.objects.filter(
+            date__gte=date.today(),
+            status='pending'
+        ).select_related('patient').order_by('date', 'time')[:5]
+        
+        data = [{
+            'id': apt.id,
+            'patient_name': apt.patient.name,
+            'date': apt.date.isoformat(),
+            'time': apt.time.isoformat(),
+            'type': apt.type,
+            'status': apt.status
+        } for apt in appointments]
+        
+        return api_response(data=data)
+
+
+class ConfirmedAppointmentsView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+        appointments = Appointment.objects.filter(
+            date__gte=date.today(),
+            status='confirmed'
+        ).select_related('patient').order_by('date', 'time')[:5]
+        
+        data = [{
+            'id': apt.id,
+            'patient_name': apt.patient.name,
+            'date': apt.date.isoformat(),
+            'time': apt.time.isoformat(),
+            'type': apt.type,
+            'status': apt.status
+        } for apt in appointments]
+        
+        return api_response(data=data)

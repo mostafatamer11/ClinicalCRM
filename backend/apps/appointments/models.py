@@ -2,6 +2,33 @@ from django.db import models
 from apps.patients.models import Patient
 
 
+class OfficeHours(models.Model):
+    DAY_CHOICES = [
+        (0, 'Monday'),
+        (1, 'Tuesday'),
+        (2, 'Wednesday'),
+        (3, 'Thursday'),
+        (4, 'Friday'),
+        (5, 'Saturday'),
+        (6, 'Sunday'),
+    ]
+    
+    day_of_week = models.IntegerField(choices=DAY_CHOICES, unique=True)
+    start_time = models.TimeField()
+    end_time = models.TimeField()
+    is_working_day = models.BooleanField(default=True)
+    
+    class Meta:
+        verbose_name = 'Office Hours'
+        verbose_name_plural = 'Office Hours'
+        ordering = ['day_of_week']
+    
+    def __str__(self):
+        if self.is_working_day:
+            return f"{self.get_day_of_week_display()}: {self.start_time} - {self.end_time}"
+        return f"{self.get_day_of_week_display()}: Closed"
+
+
 class Appointment(models.Model):
     STATUS_CHOICES = [
         ('pending', 'Pending'),
