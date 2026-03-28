@@ -3,7 +3,7 @@ import { createContext, useContext, useState, useCallback } from 'react'
 const SidebarContext = createContext(null)
 
 export function SidebarProvider({ children }) {
-  const [collapsed, setCollapsed] = useState(false)
+  const [collapsed, setCollapsed] = useState(true)
   const [open, setOpen] = useState(false)
 
   const toggleCollapsed = useCallback(() => {

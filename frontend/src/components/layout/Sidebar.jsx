@@ -13,6 +13,15 @@ const navItems = [
     ),
   },
   {
+    path: '/calendar',
+    label: 'Calendar',
+    icon: (
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" className="w-5 h-5">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2zM9 14h.01M15 14h.01M9 18h.01M15 18h.01" />
+      </svg>
+    ),
+  },
+  {
     path: '/patients',
     label: 'Patients',
     icon: (
@@ -51,6 +60,10 @@ function Sidebar({ isOpen, onClose, collapsed, onToggleCollapsed }) {
         className={`sidebar-overlay ${isOpen ? 'active' : ''}`}
         onClick={onClose}
       />
+      <div
+        className={`hidden lg:block fixed inset-0 bg-black/20 z-40 transition-opacity duration-300 ${collapsed ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}
+        onClick={onToggleCollapsed}
+      />
       <aside
         className={`
           fixed top-0 left-0 h-full bg-surface-container-lowest border-r border-outline-ghost
@@ -60,9 +73,9 @@ function Sidebar({ isOpen, onClose, collapsed, onToggleCollapsed }) {
           ${isOpen ? 'translate-x-0 w-sidebar' : '-translate-x-full'}
         `}
       >
-        <div className={`p-6 border-b border-outline-ghost ${collapsed ? 'lg:p-4' : ''}`}>
-          <span className={`text-headline-sm font-display font-bold text-primary ${collapsed ? 'lg:hidden' : ''}`}>ClinicalCRM</span>
-          <span className={`hidden ${collapsed ? 'lg:block text-xl font-display font-bold text-primary text-center' : ''}`}>C</span>
+        <div className="h-[76px] flex items-center px-6 border-b border-outline-ghost">
+          <span className={`text-headline-sm font-display font-bold text-primary ml-1.5 ${collapsed ? 'lg:hidden' : ''}`}>ClinicalCRM</span>
+          <span className={`hidden ml-1.5 ${collapsed ? 'lg:block text-2xl font-display font-bold text-primary text-center' : ''}`}>C</span>
         </div>
 
         <nav className="flex-1 p-4">
@@ -71,19 +84,18 @@ function Sidebar({ isOpen, onClose, collapsed, onToggleCollapsed }) {
               <li key={item.path}>
                 <NavLink
                   to={item.path}
-                  onClick={onClose}
+                  onClick={() => { if (isOpen) onClose() }}
                   className={({ isActive }) => `
                     flex items-center gap-3 px-4 py-3 rounded-lg text-body-md font-medium
-                    transition-all duration-200
-                    ${collapsed ? 'lg:justify-center lg:px-2' : ''}
+                    transition-colors duration-200 overflow-hidden
                     ${isActive || (item.path === '/' && location.pathname === '/')
                       ? 'bg-primary-light text-primary'
                       : 'text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface'
                     }
                   `}
                 >
-                  {item.icon}
-                  <span className={collapsed ? 'lg:hidden' : ''}>{item.label}</span>
+                  <span className="shrink-0">{item.icon}</span>
+                  <span className={`whitespace-nowrap transition-opacity duration-300 ${collapsed ? 'lg:opacity-0' : 'lg:opacity-100'}`}>{item.label}</span>
                 </NavLink>
               </li>
             ))}
@@ -93,22 +105,26 @@ function Sidebar({ isOpen, onClose, collapsed, onToggleCollapsed }) {
         <div className="p-4 border-t border-outline-ghost space-y-2">
           <button
             onClick={onToggleCollapsed}
-            className={`hidden lg:flex items-center gap-3 w-full px-4 py-3 rounded-lg text-body-md font-medium text-on-surface-variant hover:bg-surface-container-high transition-colors ${collapsed ? 'lg:justify-center' : ''}`}
+            className="hidden lg:flex items-center gap-3 w-full px-4 py-3 rounded-lg text-body-md font-medium text-on-surface-variant hover:bg-surface-container-high transition-colors overflow-hidden"
           >
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" className="w-5 h-5">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d={collapsed ? "M13 5l7 7-7 7M5 5l7 7-7 7" : "M11 19l-7-7 7-7m8 14l-7-7 7-7"} />
-            </svg>
-            <span className={collapsed ? 'lg:hidden' : ''}>{collapsed ? 'Expand' : 'Collapse'}</span>
+            <span className="shrink-0">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" className="w-5 h-5">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d={collapsed ? "M13 5l7 7-7 7M5 5l7 7-7 7" : "M11 19l-7-7 7-7m8 14l-7-7 7-7"} />
+              </svg>
+            </span>
+            <span className={`whitespace-nowrap transition-opacity duration-300 ${collapsed ? 'lg:opacity-0' : 'lg:opacity-100'}`}>{collapsed ? 'Expand' : 'Collapse'}</span>
           </button>
           <Button
             variant="ghost"
-            className={`w-full justify-start gap-3 ${collapsed ? 'lg:justify-center' : ''}`}
+            className="w-full justify-start gap-3 overflow-hidden"
             onClick={logout}
           >
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" className="w-5 h-5">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
-            </svg>
-            <span className={collapsed ? 'lg:hidden' : ''}>Sign Out</span>
+            <span className="shrink-0">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" className="w-5 h-5">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+              </svg>
+            </span>
+            <span className={`whitespace-nowrap transition-opacity duration-300 ${collapsed ? 'lg:opacity-0' : 'lg:opacity-100'}`}>Sign Out</span>
           </Button>
         </div>
       </aside>

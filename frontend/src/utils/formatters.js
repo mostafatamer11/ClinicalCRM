@@ -36,13 +36,13 @@ export function getStatusChipClass(status) {
 }
 
 export const dayNames = {
-  0: 'Monday',
-  1: 'Tuesday',
-  2: 'Wednesday',
-  3: 'Thursday',
-  4: 'Friday',
-  5: 'Saturday',
-  6: 'Sunday'
+  0: 'Sunday',
+  1: 'Monday',
+  2: 'Tuesday',
+  3: 'Wednesday',
+  4: 'Thursday',
+  5: 'Friday',
+  6: 'Saturday'
 }
 
 export const appointmentTypes = [
@@ -51,6 +51,17 @@ export const appointmentTypes = [
   { value: 'checkup', label: 'Checkup' },
   { value: 'procedure', label: 'Procedure' },
 ]
+
+export const DEFAULT_DURATIONS = {
+  consultation: 30,
+  follow_up: 15,
+  checkup: 30,
+  procedure: 45,
+}
+
+export function getDefaultDuration(type) {
+  return DEFAULT_DURATIONS[type] || 30
+}
 
 export const sourceOptions = [
   { value: 'website', label: 'Website' },
@@ -74,3 +85,56 @@ export const appointmentStatuses = [
   { value: 'completed', label: 'Completed' },
   { value: 'cancelled', label: 'Cancelled' },
 ]
+
+export const appointmentTypeColors = {
+  consultation: {
+    bg: 'bg-blue-500',
+    bgLight: 'bg-blue-100',
+    text: 'text-white',
+    textDark: 'text-blue-700',
+    border: 'border-blue-500',
+  },
+  follow_up: {
+    bg: 'bg-green-500',
+    bgLight: 'bg-green-100',
+    text: 'text-white',
+    textDark: 'text-green-700',
+    border: 'border-green-500',
+  },
+  checkup: {
+    bg: 'bg-purple-500',
+    bgLight: 'bg-purple-100',
+    text: 'text-white',
+    textDark: 'text-purple-700',
+    border: 'border-purple-500',
+  },
+  procedure: {
+    bg: 'bg-red-500',
+    bgLight: 'bg-red-100',
+    text: 'text-white',
+    textDark: 'text-red-700',
+    border: 'border-red-500',
+  },
+}
+
+export function getAppointmentTypeColor(type) {
+  return appointmentTypeColors[type] || appointmentTypeColors.consultation
+}
+
+export function minutesToTime(minutes) {
+  const hours = Math.floor(minutes / 60)
+  const mins = minutes % 60
+  const period = hours >= 12 ? 'PM' : 'AM'
+  const displayHours = hours % 12 || 12
+  return `${displayHours}:${mins.toString().padStart(2, '0')} ${period}`
+}
+
+export function timeToMinutes(timeStr) {
+  if (!timeStr) return 0
+  const [hours, minutes] = timeStr.split(':').map(Number)
+  return hours * 60 + minutes
+}
+
+export function snapToInterval(minutes, interval = 15) {
+  return Math.round(minutes / interval) * interval
+}

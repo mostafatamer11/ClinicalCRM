@@ -104,6 +104,13 @@ const api = {
       })
     },
 
+    quickCreate(data) {
+      return apiRequest('/patients/quick_create/', {
+        method: 'POST',
+        body: JSON.stringify(data),
+      })
+    },
+
     update(id, data) {
       return apiRequest('/patients/' + id + '/', {
         method: 'PUT',
@@ -136,6 +143,7 @@ const api = {
           date: data.date,
           time: data.time,
           type: data.type,
+          duration: data.duration || null,
           notes: data.notes,
         }),
       })
@@ -144,7 +152,14 @@ const api = {
     update(id, data) {
       return apiRequest('/appointments/' + id + '/', {
         method: 'PUT',
-        body: JSON.stringify(data),
+        body: JSON.stringify({
+          patient: data.patientId || data.patient,
+          date: data.date,
+          time: data.time,
+          type: data.type,
+          duration: data.duration || null,
+          notes: data.notes,
+        }),
       })
     },
 
@@ -153,6 +168,24 @@ const api = {
         method: 'PATCH',
         body: JSON.stringify({ status }),
       })
+    },
+
+    reschedule(id, data) {
+      return apiRequest('/appointments/' + id + '/reschedule/', {
+        method: 'PATCH',
+        body: JSON.stringify(data),
+      })
+    },
+
+    findAvailableTime(data) {
+      return apiRequest('/appointments/find_available_time/', {
+        method: 'POST',
+        body: JSON.stringify(data),
+      })
+    },
+
+    dayView(date) {
+      return apiRequest('/day/?date=' + date)
     },
 
     delete(id) {

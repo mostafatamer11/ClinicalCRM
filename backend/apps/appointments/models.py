@@ -2,17 +2,32 @@ from django.db import models
 from apps.patients.models import Patient
 
 
+TYPE_CHOICES = [
+    ('consultation', 'Consultation'),
+    ('follow_up', 'Follow-up'),
+    ('checkup', 'Checkup'),
+    ('procedure', 'Procedure'),
+]
+
+DEFAULT_DURATIONS = {
+    'consultation': 30,
+    'follow_up': 15,
+    'checkup': 30,
+    'procedure': 45,
+}
+
+
 class OfficeHours(models.Model):
     DAY_CHOICES = [
-        (0, 'Monday'),
-        (1, 'Tuesday'),
-        (2, 'Wednesday'),
-        (3, 'Thursday'),
-        (4, 'Friday'),
-        (5, 'Saturday'),
-        (6, 'Sunday'),
+        (0, 'Sunday'),
+        (1, 'Monday'),
+        (2, 'Tuesday'),
+        (3, 'Wednesday'),
+        (4, 'Thursday'),
+        (5, 'Friday'),
+        (6, 'Saturday'),
     ]
-    
+
     day_of_week = models.IntegerField(choices=DAY_CHOICES, unique=True)
     start_time = models.TimeField()
     end_time = models.TimeField()
@@ -37,17 +52,11 @@ class Appointment(models.Model):
         ('cancelled', 'Cancelled'),
     ]
     
-    TYPE_CHOICES = [
-        ('consultation', 'Consultation'),
-        ('follow_up', 'Follow-up'),
-        ('checkup', 'Checkup'),
-        ('procedure', 'Procedure'),
-    ]
-    
     patient = models.ForeignKey(Patient, on_delete=models.CASCADE, related_name='appointments')
     date = models.DateField()
     time = models.TimeField()
     type = models.CharField(max_length=50, choices=TYPE_CHOICES)
+    duration = models.PositiveIntegerField(null=True, blank=True, help_text='Duration in minutes')
     status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='pending')
     notes = models.TextField(blank=True)
     created_at = models.DateTimeField(auto_now_add=True)

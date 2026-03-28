@@ -209,3 +209,5 @@ __marimo__/
 
 **/node_modules
 **/package-lock.json
+
+context

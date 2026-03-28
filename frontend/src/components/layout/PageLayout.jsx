@@ -9,8 +9,8 @@ function PageLayout({ children, title, actions }) {
     <div className="min-h-screen bg-background">
       <Sidebar isOpen={open} onClose={closeSidebar} collapsed={collapsed} onToggleCollapsed={toggleCollapsed} />
 
-      <div className={`transition-all duration-300 ${collapsed ? 'lg:pl-20' : 'lg:pl-sidebar'}`}>
-        <header className="fixed top-0 left-0 right-0 h-16 bg-surface-container-lowest border-b border-outline-ghost flex items-center justify-between px-4 z-30 lg:hidden">
+      <div className="lg:pl-20">
+        <header className={`fixed top-0 left-0 right-0 h-16 bg-surface-container-lowest border-b border-outline-ghost flex items-center justify-between px-4 z-30 lg:hidden ${open ? 'hidden' : ''}`}>
           <div className="flex items-center gap-3">
             <button
               onClick={openSidebar}

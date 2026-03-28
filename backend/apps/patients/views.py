@@ -1,9 +1,10 @@
 from rest_framework import viewsets, status
 from rest_framework.response import Response
 from rest_framework.permissions import IsAuthenticated
+from rest_framework.decorators import action
 from django.db.models import Q
 from .models import Patient
-from .serializers import PatientSerializer
+from .serializers import PatientSerializer, PatientQuickCreateSerializer
 
 
 def api_response(data=None, error=None, status_code=200):
@@ -71,3 +72,13 @@ class PatientViewSet(viewsets.ModelViewSet):
             return api_response(data={'message': 'Patient deleted successfully'})
         except Patient.DoesNotExist:
             return api_response(error={'message': 'Patient not found'}, status_code=404)
+    
+    @action(detail=False, methods=['post'])
+    def quick_create(self, request):
+        serializer = PatientQuickCreateSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        patient = serializer.save()
+        return api_response(
+            data=PatientSerializer(patient).data,
+            status_code=201
+        )

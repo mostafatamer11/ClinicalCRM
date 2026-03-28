@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
+import { Link } from 'react-router-dom'
 import PageLayout from '../components/layout/PageLayout'
-
 import Button from '../components/ui/Button'
 import Chip from '../components/ui/Chip'
 import Spinner from '../components/ui/Spinner'
@@ -12,6 +12,7 @@ import Select from '../components/ui/Select'
 import { api } from '../api'
 import { useToast } from '../context/ToastContext'
 import { formatDate, formatTime, dayNames, appointmentStatuses } from '../utils/formatters'
+import { useConfirm } from '../hooks/useConfirm'
 
 function StatCard({ label, value, icon }) {
   return (

@@ -1,9 +1,13 @@
-import { useEffect } from 'react'
+import { useEffect, useRef, useCallback } from 'react'
 import Button from './Button'
 
 function Modal({ isOpen, onClose, title, children, size = 'md' }) {
+  const modalRef = useRef(null)
+  const previousActiveElement = useRef(null)
+
   useEffect(() => {
     if (isOpen) {
+      previousActiveElement.current = document.activeElement
       document.body.style.overflow = 'hidden'
     } else {
       document.body.style.overflow = ''
@@ -25,6 +29,45 @@ function Modal({ isOpen, onClose, title, children, size = 'md' }) {
     return () => document.removeEventListener('keydown', handleEscape)
   }, [isOpen, onClose])
 
+  useEffect(() => {
+    if (isOpen && modalRef.current) {
+      const focusableElements = modalRef.current.querySelectorAll(
+        'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+      )
+      const firstElement = focusableElements[0]
+      const lastElement = focusableElements[focusableElements.length - 1]
+      
+      if (firstElement) {
+        firstElement.focus()
+      }
+      
+      const handleTab = (e) => {
+        if (e.key !== 'Tab') return
+        
+        if (e.shiftKey) {
+          if (document.activeElement === firstElement) {
+            e.preventDefault()
+            lastElement?.focus()
+          }
+        } else {
+          if (document.activeElement === lastElement) {
+            e.preventDefault()
+            firstElement?.focus()
+          }
+        }
+      }
+      
+      document.addEventListener('keydown', handleTab)
+      return () => document.removeEventListener('keydown', handleTab)
+    }
+  }, [isOpen])
+
+  useEffect(() => {
+    if (!isOpen && previousActiveElement.current) {
+      previousActiveElement.current.focus()
+    }
+  }, [isOpen])
+
   if (!isOpen) return null
 
   const sizeClasses = {
@@ -39,12 +82,19 @@ function Modal({ isOpen, onClose, title, children, size = 'md' }) {
     <div 
       className="modal-overlay active" 
       onClick={(e) => e.target === e.currentTarget && onClose()}
+      role="presentation"
     >
-      <div className={`modal ${sizeClasses[size]}`}>
+      <div 
+        ref={modalRef}
+        className={`modal ${sizeClasses[size]}`}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modal-title"
+      >
         <div className="flex items-center justify-between p-6 border-b border-outline-ghost">
-          <h3 className="text-title-lg font-semibold text-on-surface">{title}</h3>
+          <h3 id="modal-title" className="text-title-lg font-semibold text-on-surface">{title}</h3>
           <Button variant="ghost" size="icon" onClick={onClose} aria-label="Close modal">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="24" height="24">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="24" height="24" aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
             </svg>
           </Button>

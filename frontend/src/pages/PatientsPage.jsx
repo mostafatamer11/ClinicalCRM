@@ -10,7 +10,7 @@ import EmptyState from '../components/ui/EmptyState'
 import Pagination from '../components/ui/Pagination'
 import { api } from '../api'
 import { useToast } from '../context/ToastContext'
-import { formatDate, sourceOptions, appointmentTypes } from '../utils/formatters'
+import { formatDate, sourceOptions, appointmentTypes, getDefaultDuration, formatTime } from '../utils/formatters'
 
 function PatientCard({ patient, onEdit, onDelete, onSchedule }) {
   return (
@@ -56,6 +56,10 @@ function PatientsPage() {
   const [editingPatient, setEditingPatient] = useState(null)
   const [selectedPatient, setSelectedPatient] = useState(null)
   const [searchTimeout, setSearchTimeout] = useState(null)
+  const [scheduleDate, setScheduleDate] = useState(new Date().toISOString().split('T')[0])
+  const [scheduleTime, setScheduleTime] = useState('')
+  const [scheduleType, setScheduleType] = useState('consultation')
+  const [scheduleDuration, setScheduleDuration] = useState('')
 
   const { data, isLoading } = useQuery({
     queryKey: ['patients', { page, search }],
@@ -65,6 +69,14 @@ function PatientsPage() {
   const patients = data?.results?.data || []
   const total = data?.count || 0
   const totalPages = Math.ceil(total / 20)
+
+  const { data: slotsData, isLoading: slotsLoading } = useQuery({
+    queryKey: ['availableSlots', scheduleDate],
+    queryFn: () => api.availableSlots.get(scheduleDate),
+    enabled: scheduleModalOpen,
+  })
+
+  const availableSlots = slotsData?.data?.slots || []
 
   const createMutation = useMutation({
     mutationFn: api.patients.create,
@@ -101,6 +113,10 @@ function PatientsPage() {
       showSuccess('Appointment scheduled')
       setScheduleModalOpen(false)
       setSelectedPatient(null)
+      setScheduleDate(new Date().toISOString().split('T')[0])
+      setScheduleTime('')
+      setScheduleType('consultation')
+      setScheduleDuration('')
     },
     onError: () => showError('Failed to schedule appointment'),
   })
@@ -112,6 +128,10 @@ function PatientsPage() {
 
   const handleOpenScheduleModal = (patient) => {
     setSelectedPatient(patient)
+    setScheduleDate(new Date().toISOString().split('T')[0])
+    setScheduleTime('')
+    setScheduleType('consultation')
+    setScheduleDuration('')
     setScheduleModalOpen(true)
   }
 
@@ -143,11 +163,19 @@ function PatientsPage() {
   const handleScheduleSubmit = (e) => {
     e.preventDefault()
     const formData = new FormData(e.target)
+    const durationValue = formData.get('duration')
+    
+    if (!scheduleTime) {
+      showError('Please select a time slot')
+      return
+    }
+    
     createAppointmentMutation.mutate({
       patientId: selectedPatient.id,
       date: formData.get('date'),
-      time: formData.get('time'),
+      time: scheduleTime,
       type: formData.get('type'),
+      duration: durationValue ? parseInt(durationValue, 10) : null,
       notes: formData.get('notes') || '',
     })
   }
@@ -299,27 +327,70 @@ function PatientsPage() {
               label="Date"
               type="date"
               required
-              defaultValue={new Date().toISOString().split('T')[0]}
+              value={scheduleDate}
+              onChange={(e) => {
+                setScheduleDate(e.target.value)
+                setScheduleTime('')
+              }}
             />
-            <Input
-              id="time"
-              name="time"
-              label="Time"
-              type="time"
-              required
-              defaultValue="09:00"
-            />
+            <div>
+              <label className="form-label">Time</label>
+              <input type="hidden" name="time" value={scheduleTime} />
+              <div className="grid grid-cols-4 gap-2 max-h-48 overflow-y-auto p-2 bg-surface-container-low rounded-lg">
+                {slotsLoading ? (
+                  <div className="col-span-4 text-center py-4 text-muted">Loading slots...</div>
+                ) : availableSlots.length === 0 ? (
+                  <div className="col-span-4 text-center py-4 text-muted">No slots available</div>
+                ) : (
+                  availableSlots.map((slot) => (
+                    <button
+                      key={slot.time}
+                      type="button"
+                      disabled={!slot.available}
+                      onClick={() => setScheduleTime(slot.time)}
+                      className={`p-2 text-sm rounded-md transition-colors ${
+                        scheduleTime === slot.time
+                          ? 'bg-primary text-on-primary'
+                          : slot.available
+                          ? 'bg-surface-container-high hover:bg-primary-light hover:text-primary'
+                          : 'bg-surface-container-highest text-muted cursor-not-allowed opacity-50'
+                      }`}
+                    >
+                      {formatTime(slot.time)}
+                    </button>
+                  ))
+                )}
+              </div>
+              {!scheduleTime && (
+                <p className="text-body-sm text-error mt-1">Please select a time slot</p>
+              )}
+            </div>
           </div>
-          <div className="mt-4">
+          <div className="grid grid-cols-2 gap-4 mt-4">
             <Select
               id="type"
               name="type"
               label="Type"
               options={appointmentTypes}
-              defaultValue="consultation"
+              value={scheduleType}
+              onChange={(e) => setScheduleType(e.target.value)}
               required
             />
+            <Input
+              id="duration"
+              name="duration"
+              label="Duration (minutes)"
+              type="number"
+              min="5"
+              step="5"
+              placeholder={`Default: ${getDefaultDuration(scheduleType)} min`}
+              value={scheduleDuration}
+              onChange={(e) => setScheduleDuration(e.target.value)}
+            />
           </div>
+          <p className="text-body-sm text-muted mt-1">
+            Leave duration empty to use default ({getDefaultDuration(scheduleType)} min for {appointmentTypes.find(t => t.value === scheduleType)?.label})
+          </p>
           <div className="mt-4">
             <label className="form-label" htmlFor="notes">Notes</label>
             <textarea
